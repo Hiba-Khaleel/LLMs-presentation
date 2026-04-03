@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improve with RAG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            overflow-y: auto;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-container {
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tech-border {
+            background: linear-gradient(45deg, #4f46e5, #7c3aed, #4f46e5);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .rag-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rag-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-gradient {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .chunk-visual {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 2px solid #10b981;
+            position: relative;
+        }
+
+        .search-animation {
+            animation: search-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes search-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        .embedding-dot {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .flow-arrow {
+            stroke-dasharray: 5, 5;
+            animation: flow 2s linear infinite;
+        }
+
+        @keyframes flow {
+            0% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: -10;
+            }
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left: 4px solid #f59e0b;
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.2);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center relative">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-10 left-10 w-32 h-32 border-4 border-white rounded-full"></div>
+        <div class="absolute bottom-10 right-10 w-24 h-24 border-4 border-white rounded-lg"></div>
+        <div class="absolute top-1/2 left-1/4 w-16 h-16 border-4 border-white rounded-lg transform rotate-45"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="slide-container relative z-10 px-8 max-w-6xl mx-auto">
+        <div class="tech-border p-1 rounded-2xl">
+            <div class="bg-white rounded-2xl p-10 backdrop-blur-lg bg-opacity-95">
+                <!-- Header -->
+                <div class="text-center mb-10">
+                    <h1
+                        class="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                        Next step -> Future improvment with RAG
+                    </h1>
+                    <p class="text-xl text-gray-600 mt-2">Retrieval-Augmented Generation</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-green-600 to-emerald-600 mx-auto rounded-full mt-3">
+                    </div>
+                </div>
+
+                <!-- RAG Process -->
+                <div class="chunk-visual rounded-xl p-6 mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">How RAG will Work</h3>
+
+                    <div class="space-y-6">
+                        <!-- Step 1 -->
+                        <div class="rag-card bg-white rounded-lg p-4 border border-green-200">
+                            <div class="flex items-center">
+                                <div
+                                    class="w-10 h-10 success-gradient rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-white font-bold">1</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-bold text-gray-800">Split Data into Chunks</h4>
+                                    <p class="text-gray-600">Break documentation into smaller, manageable pieces</p>
+                                </div>
+                                <div class="flex space-x-1 ml-4">
+                                    <div
+                                        class="w-8 h-8 bg-green-100 rounded flex items-center justify-center text-xs font-bold text-green-700">
+                                        A</div>
+                                    <div
+                                        class="w-8 h-8 bg-green-100 rounded flex items-center justify-center text-xs font-bold text-green-700">
+                                        B</div>
+                                    <div
+                                        class="w-8 h-8 bg-green-100 rounded flex items-center justify-center text-xs font-bold text-green-700">
+                                        C</div>
+                                    <div
+                                        class="w-8 h-8 bg-gray-200 rounded flex items-center justify-center text-xs font-bold text-gray-500">
+                                        ...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="flex justify-center">
+                            <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="flow-arrow"
+                                    d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="rag-card bg-white rounded-lg p-4 border border-green-200">
+                            <div class="flex items-center">
+                                <div
+                                    class="w-10 h-10 success-gradient rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-white font-bold">2</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-bold text-gray-800">Search Relevant Parts</h4>
+                                    <p class="text-gray-600">Find chunks that match the user's query</p>
+                                </div>
+                                <div class="ml-4">
+                                    <div
+                                        class="search-animation w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="flex justify-center">
+                            <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="flow-arrow"
+                                    d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="rag-card bg-white rounded-lg p-4 border border-green-200">
+                            <div class="flex items-center">
+                                <div
+                                    class="w-10 h-10 success-gradient rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-white font-bold">3</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-bold text-gray-800">Send Only Best Matches</h4>
+                                    <p class="text-gray-600">Provide model with most relevant chunks only</p>
+                                </div>
+                                <div class="flex space-x-1 ml-4">
+                                    <div
+                                        class="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-xs font-bold text-white">
+                                        A</div>
+                                    <div
+                                        class="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-xs font-bold text-white">
+                                        C</div>
+                                    <div
+                                        class="w-8 h-8 bg-gray-200 rounded flex items-center justify-center text-xs font-bold text-gray-400">
+                                        B</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Section -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">RAG Implementation Tips</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="tip-card rounded-lg p-4">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Use Embeddings for Semantic Search</h4>
+                                    <p class="text-sm text-gray-700">Convert chunks to vectors for meaning-based
+                                        matching</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-card rounded-lg p-4">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Retrieve Top 3-5 Chunks</h4>
+                                    <p class="text-sm text-gray-700">Balance context length with relevance</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-card rounded-lg p-4">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Use Structured Prompts</h4>
+                                    <p class="text-sm text-gray-700">Clear instructions for using retrieved chunks</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-card rounded-lg p-4">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Lower Temperature for Accuracy</h4>
+                                    <p class="text-sm text-gray-700">Reduce creativity, increase factual accuracy</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Benefits Highlight -->
+                <div class="success-gradient rounded-xl p-6 text-white">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-4">RAG Benefits</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur">
+                                <div class="flex items-center mb-2">
+                                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span class="font-bold">Better Accuracy</span>
+                                </div>
+                                <p class="text-sm opacity-90">Focused context improves answer quality</p>
+                            </div>
+
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur">
+                                <div class="flex items-center mb-2">
+                                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                    <span class="font-bold">Faster Responses</span>
+                                </div>
+                                <p class="text-sm opacity-90">Smaller input = quicker processing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="slide-navigation.js"></script>
+</body>
+
+</html>

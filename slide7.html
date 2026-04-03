@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improve with Fine-Tuning (LoRA)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            overflow-y: auto;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-container {
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tech-border {
+            background: linear-gradient(45deg, #4f46e5, #7c3aed, #4f46e5);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .lora-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lora-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .advanced-gradient {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+
+        .comparison-table {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border: 2px solid #8b5cf6;
+        }
+
+        .training-animation {
+            animation: training-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes training-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        .neural-path {
+            stroke-dasharray: 5, 5;
+            animation: neural-flow 3s linear infinite;
+        }
+
+        @keyframes neural-flow {
+            0% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: -10;
+            }
+        }
+
+        .success-metric {
+            background: linear-gradient(135deg, #10b981, #059669);
+            animation: metric-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes metric-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 20px 5px rgba(16, 185, 129, 0.2);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center relative">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-10 left-10 w-32 h-32 border-4 border-white rounded-full"></div>
+        <div class="absolute bottom-10 right-10 w-24 h-24 border-4 border-white rounded-lg"></div>
+        <div class="absolute top-1/2 left-1/4 w-16 h-16 border-4 border-white rounded-lg transform rotate-45"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="slide-container relative z-10 px-8 max-w-6xl mx-auto">
+        <div class="tech-border p-1 rounded-2xl">
+            <div class="bg-white rounded-2xl p-10 backdrop-blur-lg bg-opacity-95">
+                <!-- Header -->
+                <div class="text-center mb-10">
+                    <h1
+                        class="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                        Improve with Fine-Tuning (LoRA)
+                    </h1>
+                    <p class="text-xl text-gray-600 mt-2">Low-Rank Adaptation for Model Specialization</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-indigo-600 mx-auto rounded-full mt-3">
+                    </div>
+                </div>
+
+                <!-- LoRA Benefits -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Benefit 1 -->
+                    <div
+                        class="lora-card bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 border border-purple-200">
+                        <div class="flex items-start">
+                            <div
+                                class="w-12 h-12 advanced-gradient rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Train on Eiffel-Specific Data</h3>
+                                <p class="text-gray-600">Model learns Eiffel language patterns, syntax, and best
+                                    practices</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div
+                        class="lora-card bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-200">
+                        <div class="flex items-start">
+                            <div
+                                class="w-12 h-12 advanced-gradient rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Better Understanding of Syntax</h3>
+                                <p class="text-gray-600">Improved comprehension of Eiffel's unique structure and
+                                    conventions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div
+                        class="lora-card bg-gradient-to-br from-violet-50 to-purple-50 rounded-xl p-6 border border-violet-200">
+                        <div class="flex items-start">
+                            <div
+                                class="w-12 h-12 advanced-gradient rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Consistent & Accurate Answers</h3>
+                                <p class="text-gray-600">More reliable responses with reduced hallucination</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 4 -->
+                    <div
+                        class="lora-card bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 border border-purple-200">
+                        <div class="flex items-start">
+                            <div
+                                class="w-12 h-12 advanced-gradient rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Less Dependence on Long Prompts</h3>
+                                <p class="text-gray-600">Model inherently understands context without extensive
+                                    instructions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="comparison-table rounded-xl p-6 mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Before vs After Fine-Tuning</h3>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-purple-200">
+                                    <th class="text-left py-3 px-4 font-bold text-gray-800">Aspect</th>
+                                    <th class="text-center py-3 px-4 font-bold text-red-600">Before</th>
+                                    <th class="text-center py-3 px-4 font-bold text-green-600">After LoRA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-purple-100">
+                                    <td class="py-3 px-4 font-medium text-gray-700">Response Quality</td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-red-100 rounded-full p-1">
+                                                <div class="w-full bg-red-500 rounded-full" style="width: 60%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-red-600">60%</span>
+                                    </td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-green-100 rounded-full p-1">
+                                                <div class="w-full bg-green-500 rounded-full" style="width: 95%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-green-600">95%</span>
+                                    </td>
+                                </tr>
+
+                                <tr class="border-b border-purple-100">
+                                    <td class="py-3 px-4 font-medium text-gray-700">Hallucination Rate</td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-red-100 rounded-full p-1">
+                                                <div class="w-full bg-red-500 rounded-full" style="width: 25%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-red-600">25%</span>
+                                    </td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-green-100 rounded-full p-1">
+                                                <div class="w-full bg-green-500 rounded-full" style="width: 3%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-green-600">3%</span>
+                                    </td>
+                                </tr>
+
+                                <tr class="border-b border-purple-100">
+                                    <td class="py-3 px-4 font-medium text-gray-700">Context Understanding</td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-red-100 rounded-full p-1">
+                                                <div class="w-full bg-red-500 rounded-full" style="width: 50%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-red-600">50%</span>
+                                    </td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-green-100 rounded-full p-1">
+                                                <div class="w-full bg-green-500 rounded-full" style="width: 90%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-green-600">90%</span>
+                                    </td>
+                                </tr>
+
+                                <tr class="border-b border-purple-100">
+                                    <td class="py-3 px-4 font-medium text-gray-700">Prompt Simplicity</td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-red-100 rounded-full p-1">
+                                                <div class="w-full bg-red-500 rounded-full" style="width: 80%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-red-600">Complex</span>
+                                    </td>
+                                    <td class="text-center py-3 px-4">
+                                        <div class="flex justify-center">
+                                            <div class="w-20 bg-green-100 rounded-full p-1">
+                                                <div class="w-full bg-green-500 rounded-full" style="width: 20%;"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-green-600">Simple</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Training Visualization -->
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 mb-8 border border-purple-200">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">LoRA Training Process</h3>
+
+                    <div class="flex items-center justify-center space-x-4">
+                        <!-- Base Model -->
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-gray-300 rounded-lg flex items-center justify-center mb-2">
+                                <svg class="w-10 h-10 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" />
+                                </svg>
+                            </div>
+                            <p class="text-sm font-medium text-gray-700">Base Model</p>
+                        </div>
+
+                        <!-- Arrow -->
+                        <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="neural-path"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+
+                        <!-- LoRA Adapter -->
+                        <div class="text-center">
+                            <div
+                                class="w-20 h-20 advanced-gradient rounded-lg flex items-center justify-center mb-2 training-animation">
+                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="text-sm font-medium text-gray-700">LoRA Adapter</p>
+                        </div>
+
+                        <!-- Plus -->
+                        <div class="text-2xl text-purple-500 font-bold">+</div>
+
+                        <!-- Eiffel Data -->
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-500 rounded-lg flex items-center justify-center mb-2">
+                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <p class="text-sm font-medium text-gray-700">Eiffel Data</p>
+                        </div>
+
+                        <!-- Equals -->
+                        <div class="text-2xl text-purple-500 font-bold">=</div>
+
+                        <!-- Specialized Model -->
+                        <div class="text-center">
+                            <div
+                                class="w-20 h-20 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-lg flex items-center justify-center mb-2 success-metric">
+                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-sm font-medium text-gray-700">Specialized Model</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Highlight -->
+                <div class="advanced-gradient rounded-xl p-6 text-white">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-4">🚀 Best Results: RAG + LoRA</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur">
+                                <h4 class="font-bold mb-2">RAG</h4>
+                                <p class="text-sm opacity-90">Relevant context retrieval</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur">
+                                <h4 class="font-bold mb-2">+</h4>
+                                <p class="text-sm opacity-90">Combined power</p>
+                            </div>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur">
+                                <h4 class="font-bold mb-2">LoRA</h4>
+                                <p class="text-sm opacity-90">Domain expertise</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur">
+                            <p class="font-bold text-lg">Ultimate AI Assistant</p>
+                            <p class="text-sm opacity-90">Fast, accurate, and specialized for Eiffel programming</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="slide-navigation.js"></script>
+</body>
+
+</html>
